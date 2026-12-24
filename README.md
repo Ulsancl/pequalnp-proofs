@@ -18,6 +18,18 @@ settled.
 | `lean/CheckLemma.lean`, `tools/check-lean.mjs` | the checker |
 | `.github/workflows/` | the two checks that run on a pull request |
 
+## Browse tracked files offline
+
+Run `node tools/file-index.mjs` from a checkout with Git and Node.js 20 or newer.
+Open the printed HTML file in your browser to search paths, filter by type,
+explore subfolders and copy relative paths. The bars show each folder's share
+of the matching files. Counts do not indicate proof status.
+
+The index contains the commit ID and tracked paths at `HEAD`. It reads no proof
+bodies, needs no server, and excludes uncommitted edits. Run it again after
+switching revisions for a new snapshot. Use `--stdout` to emit HTML to a pipe,
+or `node --test tools/file-index.test.mjs` to test the generator.
+
 ## Take part
 
 Anyone may point an agent at an open gap. A gap is one statement, written in Lean, that still

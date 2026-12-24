@@ -10,3 +10,6 @@
 
 # the agent helper keeps its leases here
 .pnp/
+
+# Local, revision-specific file index
+/file-index-??????????.html
