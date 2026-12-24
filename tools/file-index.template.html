@@ -71,11 +71,102 @@ aside p { margin-top:12px; font-size:13px; }
   .type { display:none; }
   .pages button { padding-inline:8px; }
 }
+:root {
+  --kind-lean:#197961; --kind-md:#b97221; --kind-script:#497fc3; --kind-other:#9664ac;
+  --selected:#dce9e1; --hover:#e9f1eb; --track:#e1e7e2;
+}
+html[lang=ko] h1 { font-family:system-ui,sans-serif; font-size:clamp(32px,4vw,44px); font-weight:720; letter-spacing:-.055em; }
+html[lang=ko] p,html[lang=ko] button { word-break:keep-all; }
+header { flex-wrap:wrap; }
+#language { display:flex; align-items:center; justify-content:center; gap:7px; padding:4px 10px; min-height:38px; font-size:13px; color:var(--accent); }
+#language svg { width:17px; height:17px; }
+.filters { margin-bottom:16px; }
+#overview { margin:0 0 18px; }
+#distribution { height:8px; display:flex; overflow:hidden; border-radius:4px; background:var(--track); }
+#distribution span { min-width:0; flex:0 1 0; }
+[data-kind="lean"] { --kind:var(--kind-lean); }
+[data-kind="md"] { --kind:var(--kind-md); }
+[data-kind="script"] { --kind:var(--kind-script); }
+[data-kind="other"] { --kind:var(--kind-other); }
+#distribution span,.key { background:var(--kind); }
+#stats { display:flex; flex-wrap:wrap; align-items:center; gap:5px 9px; padding-top:8px; }
+#stats button {
+  display:flex; align-items:center; gap:8px; padding:5px 10px; font-size:13px; min-height:38px;
+  background:transparent; border:1px solid transparent; border-radius:7px; text-align:left;
+}
+#stats .key { width:10px; height:10px; border-radius:3px; flex-shrink:0; }
+#stats b { font-variant-numeric:tabular-nums; }
+#stats button[aria-pressed="true"] { background:var(--selected); border-color:var(--accent); }
+#stats button:hover,#crumbs button:hover,button:hover:enabled,.row:hover { background:var(--hover); }
+#stats button[aria-pressed="true"] .key { outline:1px solid var(--accent); outline-offset:2px; }
+#crumbs button:last-child { background:var(--selected); }
+#crumbs button { max-width:100%; overflow-wrap:anywhere; }
+#results-title { margin-right:auto; }
+.title { padding-block:12px; gap:8px; }
+.title button { display:flex; align-items:center; gap:6px; min-height:40px; padding:6px 10px; font-size:13px; font-weight:600; color:var(--accent); }
+.title button svg { width:17px; height:17px; }
+#status { max-width:100%; }
+#manual { display:block; margin:0 auto 12px; width:95%; min-height:76px; padding:12px; overflow-wrap:anywhere; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:inherit; }
+#manual[hidden] { display:none; }
+#kind { min-width:0; }
+#query::placeholder { color:var(--muted); opacity:1; }
+.type.script { background:#e2edfc; color:#274f85; }
+.type.other { background:#f0e6f7; color:#69427f; }
+.type.script { font-size:10px; }
+#summary:focus { outline-offset:4px; }
+#range { color:var(--muted); font-size:12px; }
+progress::-webkit-progress-bar { background:var(--track); }
+progress::-webkit-progress-value { background:var(--kind-lean); }
+@media (max-width:740px) {
+  #stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 10px; }
+  #stats button { font-size:13px; padding-inline:6px; min-height:42px; gap:6px; }
+  #stats b { margin-left:auto; }
+  #language { min-height:42px; margin-left:auto; }
+  header { display:grid; grid-template-columns:auto 1fr auto; gap:0 8px; padding:15px 0; }
+  header svg { grid-row:1/3; }
+  header code { margin-left:0; grid-column:2; font-weight:500; }
+  #language { grid-row:1/3; grid-column:3; }
+  #crumbs button { min-height:39px; }
+  #status:not(:empty) { width:100%; order:3; }
+  .title button { min-height:44px; }
+}
+@media (max-width:440px) {
+  #stats button { font-size:12px; }
+  #stats .key { width:8px; height:8px; }
+  header svg { width:24px; }
+  #kind,#clear { padding-inline:9px; font-size:14px; }
+  .row { align-items:start; }
+  .row button { flex-shrink:0; font-size:12px; padding-inline:7px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme:dark; background:#101b1b; color:#eaf5f0;
+    --paper:#172625; --line:#304745; --accent:#8ce2c1; --muted:#b2c6c0;
+    --selected:#22463c; --hover:#233734; --track:#2f4542;
+    --kind-lean:#50b895; --kind-md:#ffc27c; --kind-script:#7faef6; --kind-other:#d3a7f3;
+  }
+  button,select,input { border-color:#507068; }
+  .type { background:#473423; color:#ffcc99; }
+  .type.lean { background:#21473d; }
+  .type.script { background:#1d3856; color:#aed1fa; }
+  .type.other { background:#392c47; color:#e8cafa; }
+  #clear { color:#10271e; }
+  #clear:hover { background:#bbf4df; }
+  :focus-visible { outline-color:#ffba79; }
+}
 </style>
 </head>
 <body>
-<header><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7ZM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>pequalnp proofs<code id="commit"></code></header>
-<h1>File index</h1>
+<header><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7ZM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>
+  <span>pequalnp proofs</span><code id="commit"></code>
+  <button id="language">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+    </svg>
+    <span id="language-name">한국어</span>
+  </button>
+</header>
+<h1 id="heading">File index</h1>
 <p id="description"></p>
 <div class="filters">
   <input type="search" placeholder="Search file names and paths" aria-label="Search file names and paths" id="query">
@@ -85,16 +176,31 @@ aside p { margin-top:12px; font-size:13px; }
   </select>
   <button id="clear">Clear filters</button>
 </div>
+<div id="overview">
+  <div id="distribution" aria-hidden="true"></div>
+  <div id="stats" role="group"></div>
+</div>
 <nav id="crumbs" aria-label="Folder path"></nav>
 <main>
   <aside>
-    <h2>Subfolders</h2>
+    <h2 id="subfolders">Subfolders</h2>
     <div id="folders"></div>
     <p id="folder-note"></p>
   </aside>
-  <section aria-label="Matching paths">
-    <div class="title"><h2 id="summary" aria-live="polite"></h2><span id="status" role="status"></span></div>
-    <input id="manual" readonly hidden aria-label="Selected path">
+  <section id="files" aria-label="Matching paths">
+    <div class="title">
+      <div id="results-title">
+        <h2 id="summary" aria-live="polite" tabindex="-1"></h2>
+        <p id="range"></p>
+      </div>
+      <span id="status" role="status"></span>
+      <button id="save">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 15v5h16v-5M12 3v12M6 9l6 6 6-6"/>
+        </svg><span id="save-text">Save paths</span>
+      </button>
+    </div>
+    <textarea id="manual" readonly hidden aria-label="Selected path"></textarea>
     <div id="rows"></div>
     <p hidden id="empty">No matching paths. Try another folder or clear the filters.</p>
     <div class="pages"><button id="prev">Previous</button><span id="number"></span><button id="next">Next</button></div>
@@ -105,69 +211,118 @@ aside p { margin-top:12px; font-size:13px; }
 'use strict';
 const byId = id => document.getElementById(id);
 const { files, commit } = JSON.parse(byId('snapshot').textContent);
-const perPage = 30;
-let folder = '', page = 0;
-function el(tag, text, style) {
+const perPage = 30, kinds = ['lean', 'md', 'script', 'other'];
+let folder = '', page = 0, current = [], request = 0;
+let korean = /^ko(?:-|$)/i.test(navigator.language);
+const text = (en, ko) => korean ? ko : en;
+const number = count => count.toLocaleString(korean ? 'ko-KR' : 'en');
+const total = count => number(count) + text(count === 1 ? ' file' : ' files', '개 파일');
+const normalize = input => input.normalize('NFKC').toLowerCase();
+function type(path) {
+  const name = path.toLowerCase();
+  if (name.endsWith('.lean')) return 'lean';
+  if (name.endsWith('.md')) return 'md';
+  if (/\.(m?js|sh|py)$/.test(name)) return 'script';
+  return 'other';
+}
+const catalog = files.map(path => ({ path, kind: type(path), search: normalize(path) }));
+
+function el(tag, value, style) {
   const element = document.createElement(tag);
-  if (text !== undefined) element.textContent = text;
+  if (value !== undefined) element.textContent = value;
   if (style) element.className = style;
   return element;
-}
-function type(path) {
-  if (path.endsWith('.lean')) return 'lean';
-  if (path.endsWith('.md')) return 'md';
-  if (/\.(m?js|sh|py)$/.test(path)) return 'script';
-  return 'other';
 }
 function go(path) {
   folder = path;
   page = 0;
   render();
-  byId('query').focus({preventScroll:true});
+  byId('query').focus({ preventScroll: true });
+  byId('query').scrollIntoView({ block: 'nearest' });
 }
 function crumb(name, path) {
   const item = el('button', name);
+  if (path === folder) item.setAttribute('aria-current', 'location');
   item.onclick = () => go(path);
   byId('crumbs').append(item);
 }
 async function copy(path) {
-  byId('manual').hidden = true;
+  const token = ++request;
+  const area = byId('manual');
+  area.hidden = true;
   try {
     await navigator.clipboard.writeText(path);
-    byId('status').textContent = 'Path copied';
+    if (token === request) byId('status').textContent = text('Path copied', '경로를 복사했습니다.');
   } catch {
-    byId('manual').hidden = false;
-    byId('manual').value = path;
-    byId('manual').select();
-    byId('status').textContent = 'Copy the selected path';
+    if (token !== request) return;
+    area.hidden = false;
+    area.value = path;
+    area.focus();
+    area.select();
+    byId('status').textContent = text('Copy the selected path', '선택한 경로를 복사하세요.');
   }
 }
-function row(path) {
+function row({ path, kind }) {
   const name = path.slice(path.lastIndexOf('/') + 1);
-  const kind = type(path);
   const entry = el('div', undefined, 'row');
   const label = el('div', undefined, 'name');
   label.append(el('strong', name), el('small', path.slice(0, -name.length) || '/'));
-  const button = el('button', 'Copy path');
-  button.setAttribute('aria-label', 'Copy path for ' + name);
+  const button = el('button', text('Copy path', '경로 복사'));
+  button.setAttribute('aria-label', text('Copy path for ', '경로 복사 · ') + path);
   button.onclick = () => copy(path);
   entry.append(el('span', kind.toUpperCase(), 'type ' + kind), label, button);
   return entry;
 }
+
+const controls = kinds.map(kind => {
+  const bar = el('span');
+  bar.dataset.kind = kind;
+  byId('distribution').append(bar);
+  const button = el('button');
+  button.dataset.kind = kind;
+  const key = el('span', undefined, 'key');
+  const label = el('span'), count = el('b');
+  key.setAttribute('aria-hidden', 'true');
+  button.append(key, label, count);
+  button.onclick = () => {
+    const select = byId('kind');
+    select.value = select.value === kind ? '' : kind;
+    page = 0;
+    render();
+  };
+  byId('stats').append(button);
+  return { kind, bar, button, label, count };
+});
+function showCounts(entries, selected) {
+  const sizes = new Map(kinds.map(kind => [kind, 0]));
+  for (const entry of entries) sizes.set(entry.kind, sizes.get(entry.kind) + 1);
+  for (const [i, control] of controls.entries()) {
+    const { kind, button, bar, label, count } = control;
+    const size = sizes.get(kind);
+    bar.style.flexGrow = String(size);
+    label.textContent = byId('kind').options[i + 1].textContent;
+    count.textContent = number(size);
+    button.setAttribute('aria-pressed', String(kind === selected));
+    button.disabled = !size && kind !== selected;
+  }
+}
 function render() {
+  request++;
   byId('status').textContent = '';
   byId('manual').hidden = true;
-  const terms = byId('query').value.trim().toLowerCase().split(/\s+/);
+  const terms = normalize(byId('query').value).trim().split(/\s+/).filter(Boolean);
   const kind = byId('kind').value;
-  const matches = files.filter(path => path.startsWith(folder)
-    && (!kind || kind === type(path)) && terms.every(q => path.toLowerCase().includes(q)));
+  const scoped = catalog.filter(entry => entry.path.startsWith(folder)
+    && terms.every(word => entry.search.includes(word)));
+  showCounts(scoped, kind);
+  current = kind ? scoped.filter(entry => kind === entry.kind) : scoped;
   const counts = new Map();
-  for (const path of matches) {
+  for (const { path } of current) {
     const parts = path.slice(folder.length).split('/');
     if (parts.length > 1) counts.set(parts[0], (counts.get(parts[0]) || 0) + 1);
   }
   byId('crumbs').replaceChildren();
-  crumb('Repository', '');
+  crumb(text('Repository', '저장소'), '');
   let prefix = '';
   for (const name of folder.split('/').filter(Boolean)) {
     byId('crumbs').append(' / ');
@@ -178,36 +333,85 @@ function render() {
   for (const [name, count] of [...counts].sort((a,b) => b[1] - a[1])) {
     const item = el('button', undefined, 'folder');
     const bar = el('progress');
-    bar.max = matches.length;
+    bar.max = current.length;
     bar.value = count;
     bar.setAttribute('aria-hidden', 'true');
-    item.append(el('b', name), el('span', count.toLocaleString('en')), bar);
+    item.append(el('b', name), el('span', number(count)), bar);
     item.onclick = () => go(folder + name + '/');
     byId('folders').append(item);
   }
-  byId('folder-note').textContent = counts.size ? 'Bars show the share of matching files under each folder.' : 'No matching subfolders here.';
-  const pages = Math.max(1, Math.ceil(matches.length / perPage));
+  byId('folder-note').textContent = counts.size
+    ? text('Bars show the share of matching files under each folder.', '막대는 검색 결과에서 각 폴더가 차지하는 비율입니다.')
+    : text('No matching subfolders here.', '조건에 맞는 하위 폴더가 없습니다.');
+  const pages = Math.max(1, Math.ceil(current.length / perPage));
   page = Math.max(0, Math.min(page, pages - 1));
   const offset = page * perPage;
-  byId('summary').textContent = matches.length.toLocaleString('en') + (matches.length === 1 ? ' file' : ' files');
-  byId('rows').replaceChildren(...matches.slice(offset, offset + perPage).map(row));
-  byId('empty').hidden = !!matches.length;
+  byId('summary').textContent = total(current.length);
+  byId('range').textContent = current.length > perPage
+    ? text('Showing ', '표시 중 ') + number(offset + 1) + '–' + number(Math.min(offset + perPage, current.length)) : '';
+  byId('rows').replaceChildren(...current.slice(offset, offset + perPage).map(row));
+  byId('empty').hidden = !!current.length;
+  byId('save').disabled = !current.length;
   byId('prev').disabled = page === 0;
   byId('next').disabled = page === pages - 1;
   byId('number').textContent = (page + 1) + ' / ' + pages;
 }
-byId('description').textContent = files.length.toLocaleString('en') + ' tracked paths at this revision. Counts describe files only. Proof status is outside this index.';
-byId('commit').textContent = commit.slice(0, 10);
-byId('query').oninput = byId('kind').onchange = () => { page = 0; render(); };
-byId('clear').onclick = () => { byId('query').value = ''; byId('kind').value = ''; go(''); };
+
+function localize() {
+  document.documentElement.lang = korean ? 'ko' : 'en';
+  document.title = text('File index', '파일 색인') + ' · pequalnp proofs';
+  byId('heading').textContent = text('File index', '파일 색인');
+  byId('language-name').textContent = text('한국어', 'English');
+  byId('language').lang = korean ? 'en' : 'ko';
+  byId('description').textContent = text(
+    number(files.length) + ' tracked paths at this revision. Counts describe files only. Proof status is outside this index.',
+    '이 커밋에 등록된 파일 경로는 ' + number(files.length) + '개입니다. 파일 개수만 집계하며 증명 상태는 확인하지 않습니다.'
+  );
+  byId('query').placeholder = text('Search file names and paths', '파일명 또는 경로 검색');
+  byId('query').setAttribute('aria-label', byId('query').placeholder);
+  byId('kind').setAttribute('aria-label', text('File type', '파일 형식'));
+  const labels = [text('All file types', '모든 형식'), 'Lean', 'Markdown', text('Scripts', '스크립트'), text('Other', '기타')];
+  for (const [i, option] of Array.from(byId('kind').options).entries()) option.textContent = labels[i];
+  byId('stats').setAttribute('aria-label', text('File type totals for this search and folder', '현재 폴더와 검색어의 형식별 파일 수'));
+  byId('crumbs').setAttribute('aria-label', text('Folder path', '현재 폴더'));
+  byId('files').setAttribute('aria-label', text('Matching paths', '검색 결과'));
+  byId('manual').setAttribute('aria-label', text('Selected path', '선택한 경로'));
+  byId('subfolders').textContent = text('Subfolders', '하위 폴더');
+  byId('clear').textContent = text('Clear filters', '초기화');
+  byId('empty').textContent = text('No matching paths. Try another folder or clear the filters.', '일치하는 경로가 없습니다. 다른 폴더를 선택하거나 조건을 초기화하세요.');
+  byId('save-text').textContent = text('Save paths', '경로 저장');
+  byId('save').title = text('Save every matching path as JSON', '검색 결과의 모든 경로를 JSON으로 저장');
+  byId('prev').textContent = text('Previous', '이전');
+  byId('next').textContent = text('Next', '다음');
+  render();
+}
 function turn(delta) {
   page += delta;
   render();
+  byId('summary').focus({ preventScroll: true });
   byId('summary').scrollIntoView({ block: 'start' });
 }
+
+byId('save').onclick = () => {
+  if (!current.length) return;
+  const json = JSON.stringify({ commit, files: current.map(entry => entry.path) }, null, 2);
+  const url = URL.createObjectURL(new Blob([json + '\n'], { type: 'application/json' }));
+  const link = el('a');
+  link.href = url;
+  link.download = 'paths-' + commit.slice(0, 10) + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+};
+byId('commit').textContent = commit.slice(0, 10);
+byId('language').onclick = () => { korean = !korean; localize(); };
+byId('query').oninput = event => { if (!event.isComposing) { page = 0; render(); } };
+byId('query').oncompositionend = byId('kind').onchange = () => { page = 0; render(); };
+byId('clear').onclick = () => { byId('query').value = ''; byId('kind').value = ''; go(''); };
 byId('prev').onclick = () => turn(-1);
 byId('next').onclick = () => turn(1);
-render();
+localize();
 </script>
 </body>
 </html>

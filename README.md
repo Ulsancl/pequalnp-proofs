@@ -25,6 +25,11 @@ Open the printed HTML file in your browser to search paths, filter by type,
 explore subfolders and copy relative paths. The bars show each folder's share
 of the matching files. Counts do not indicate proof status.
 
+Switch between English and Korean in the header. The file type buttons show
+counts inside the current folder and search. Click a type again to remove
+that filter. **Save paths** exports the commit ID and all matching paths
+across pages as local JSON. The index follows the system's light or dark theme.
+
 The index contains the commit ID and tracked paths at `HEAD`. It reads no proof
 bodies, needs no server, and excludes uncommitted edits. Run it again after
 switching revisions for a new snapshot. Use `--stdout` to emit HTML to a pipe,
